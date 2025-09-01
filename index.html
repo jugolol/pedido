@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Um pedido especial ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #fff;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 600px;
+      background: rgba(0,0,0,0.4);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      animation: fadeIn 2s ease;
+    }
+
+    h1, p {
+      margin: 20px 0;
+    }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      padding: 15px 30px;
+      margin: 10px;
+      border-radius: 50px;
+      font-size: 18px;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 24px;
+      animation: floatHearts 5s linear infinite;
+    }
+
+    @keyframes floatHearts {
+      0% {transform: translateY(100vh) scale(0.5); opacity: 0;}
+      50% {opacity: 1;}
+      100% {transform: translateY(-10vh) scale(1.2); opacity: 0;}
+    }
+
+    img {
+      max-width: 250px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    iframe {
+      width: 100%;
+      height: 80px;
+      border: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="step1">
+    <h1>Oi... 💕</h1>
+    <p>Oi, tenho algo importante pra te falar.</p>
+    <button onclick="nextStep(2)">Clique aqui</button>
+  </div>
+
+  <div class="container hidden" id="step2">
+    <p>Nossa, quem diria que esse carinha ia se apaixonar tão rápido kkk ❤️</p>
+    <img src="2 eu.jpeg" alt="Eu">
+    <button onclick="nextStep(3)">👉</button>
+  </div>
+
+  <div class="container hidden" id="step3">
+    <p>E quando te vi nem acreditei que estava me olhando porque te achei linda de cara e gostei de você. Meus dias começaram a ser mais felizes.</p>
+    <img src="1 ela.jpeg" alt="Ela">
+    <button onclick="nextStep(4)">👉</button>
+  </div>
+
+  <div class="container hidden" id="step4">
+    <p>A parte que mais gosto é de te fazer rir. Nossas brincadeiras são muito boas.</p>
+    <img src="4 fazendo rir.jpeg" alt="Fazendo rir">
+    <button onclick="nextStep(5)">👉</button>
+  </div>
+
+  <div class="container hidden" id="step5">
+    <p>Eu amo tudo em você, é muito divertida e nossa intimidade é a melhor parte kkkk. Gosto tanto quando você me seduz.</p>
+    <img src="3 me seduz.jpeg" alt="Me seduz">
+    <button onclick="nextStep(6)">👉</button>
+  </div>
+
+  <div class="container hidden" id="step6">
+    <p>E olha só como nós combinamos, um belo casal! E até o momento a gente tem tudo em comum.</p>
+    <img src="belo casal.jpeg" alt="Belo casal">
+    <button onclick="nextStep(7)">👉</button>
+  </div>
+
+  <div class="container hidden" id="step7">
+    <h1>Quer namorar comigo? 💍❤️</h1>
+    <p>Virar minha princesa e deixar eu te amar todos os dias e cuidar de você!</p>
+    <img src="5 pedido de namoro.jpeg" alt="Pedido de namoro">
+    <button onclick="sayYes()">Sim 💕</button>
+    <button id="noBtn" onmouseover="moveButton()">Não 😢</button>
+  </div>
+
+  <div class="container hidden" id="final">
+    <h1>YEEEES! 🎉💖</h1>
+    <p>Agora você é oficialmente minha namorada(o) 😍</p>
+    <audio id="loveSong" autoplay loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+      Seu navegador não suporta áudio.
+    </audio>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    function nextStep(step) {
+      document.querySelectorAll('.container').forEach(div => div.classList.add('hidden'));
+      document.getElementById('step' + step).classList.remove('hidden');
+    }
+
+    function sayYes() {
+      document.querySelectorAll('.container').forEach(div => div.classList.add('hidden'));
+      document.getElementById('final').classList.remove('hidden');
+      startHearts();
+      playMusic();
+    }
+
+    function moveButton() {
+      const btn = document.getElementById('noBtn');
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 50));
+      btn.style.position = 'absolute';
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    }
+
+    function startHearts() {
+      const heartsContainer = document.getElementById('hearts');
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 300);
+    }
+
+    function playMusic() {
+      const song = document.getElementById('loveSong');
+      song.play();
+    }
+  </script>
+
+  <!-- Spotify Player -->
+  <div style="margin-top: 20px;">
+    <iframe src="https://open.spotify.com/embed/track/3RtEvubOgyfNBYrq1ykmXs?utm_source=oembed" width="300" height="380" frameborder="0" allow="encrypted-media"></iframe>
+  </div>
+</body>
+</html>
